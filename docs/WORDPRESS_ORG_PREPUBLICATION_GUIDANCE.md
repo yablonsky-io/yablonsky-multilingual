@@ -1,6 +1,6 @@
 # Yablonsky.io — WordPress.org pre-publication guidance
 
-**Version:** 1.3.0 · **Date:** 2026-12-07 · **Scope:** Yablonsky.io WordPress plugin repositories
+**Version:** 1.4.0 · **Date:** 2026-12-17 · **Scope:** Yablonsky.io WordPress plugin repositories
 
 > **Advisory engineering reference, not an instruction to refactor a product.** This file documents the common concerns seen in the YSEO WordPress.org review on 2026-11-08 and in official WordPress Plugin Directory guidance. Read it while building a feature, at the start of a publication-preparation task, and before a release candidate. Do **not** interpret reading the guidance as authorization to change functional code.
 
@@ -136,3 +136,25 @@ Keep development open and human-governed. Guidance should prevent repeat review 
 - **Localization:** If an authorized correction introduces or changes translatable messages, reconcile the source catalog and every existing shipped locale together, preserve unrelated translations, and validate compiled catalogs/placeholders. No per-language release or mass retranslation is implied; community approval remains separate.
 
 References: [Sanitizing data](https://developer.wordpress.org/apis/security/sanitizing/), [Escaping data](https://developer.wordpress.org/apis/security/escaping/), [User capabilities](https://developer.wordpress.org/plugins/security/checking-user-capabilities/), [Nonces](https://developer.wordpress.org/plugins/security/nonces/), [Plugin guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/), [Debugging WordPress](https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/).
+
+
+## Final cumulative review checklist — 2026-12-17 (v1.4.0)
+
+YSEO 5.87.8 was approved on 2026-12-13 after successive reviews. This is a reusable advisory pre-submission pass, not a guarantee of first-pass approval for other products and not authorization to refactor. Preserve all earlier sections and product-specific accepted behavior.
+
+| Check | Evidence to collect |
+|---|---|
+| Request authenticity and authorization | Nonce and capability before actions; per-object permissions for reads/writes; restricted-role tests; no global job state or private IDs exposed in page bootstrap, AJAX or REST. |
+| Input boundaries | Type check, unslash, context-appropriate sanitization and validation of GET/POST/REQUEST/COOKIE/SERVER, filter_input/filter_var callbacks and nested arrays; reject malformed inputs; repeat validation after decoding/transformation. |
+| Structured data | Bound CSV/JSON/arrays; sanitize fields individually; test multiline phrases, legitimate regex captures/escapes and Unicode; manual and imported redirects follow equivalent validation; syntax compilation alone is insufficient. |
+| Output and SQL | Escape late for actual HTML, attribute, URL, JS, XML or plain-text context; prepared SQL for untrusted values; document justified context-specific false positives, not blanket suppressions. |
+| Unique identifiers | Distinct prefix of at least four characters for owned global identifiers, hooks and stored keys; preserve historical data through explicitly approved compatibility mechanisms. |
+| File placement and privacy | WordPress-resolved uploads/plugin-slug location or documented applicable exception; no hard-coded fallback; protect private artifacts from HTTP access (including Apache deny rules where applicable and independent protection on other servers); retain rollback/encryption. |
+| External services | Actual outbound calls versus reference links; document operator, purpose, data, trigger, terms and privacy; check live links; preserve consent and local functionality. |
+| Distribution | GPL/licensing, correct slug/text domain, actual package inventory, lowercase installer, normalized version, header/stable tag/changelog/checksums; check current WordPress stable version immediately before submission; test that version before declaring Tested up to. |
+| Acceptance | Exact ZIP: Plugin Check, relevant WPCS/PHPCS, PHP compatibility, clean install with WP_DEBUG=true and inspect logs, upgrade and targeted positive/negative functional tests. Distinguish observed success from untested cases. |
+| Regression preservation | Diff against accepted release; enumerate allowed files and justify each change; preserve previous fixes, stored data, locales, APIs and accepted UX. Re-run applicable cumulative regression cases. |
+| Submission | Verify GitHub stable source/tag/release and installer digests; upload corrected ZIP and reply concisely in same review thread. After approval, follow SVN release procedure; no unsolicited reply when approval email asks not to reply. |
+
+The December 9 YSEO upload rejection was a stale Tested up to declaration after the WordPress stable release changed; not a code regression. Check official releases again on the day of submission (https://wordpress.org/download/releases/). Never claim compatibility without testing. For confirmed findings use the existing finding template; only minimal authorized patches. No GitHub Actions or broad automated fixes. Public guidance summarizes engineering lessons without reproducing private correspondence.
+
