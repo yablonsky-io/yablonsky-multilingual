@@ -1,6 +1,6 @@
 # Yablonsky.io — WordPress.org pre-publication guidance
 
-**Version:** 1.4.0 · **Date:** 2026-12-17 · **Scope:** Yablonsky.io WordPress plugin repositories
+**Version:** 1.5.0 · **Date:** 2026-12-31 · **Scope:** Yablonsky.io WordPress plugin repositories
 
 > **Advisory engineering reference, not an instruction to refactor a product.** This file documents the common concerns seen in the YSEO WordPress.org review on 2026-11-08 and in official WordPress Plugin Directory guidance. Read it while building a feature, at the start of a publication-preparation task, and before a release candidate. Do **not** interpret reading the guidance as authorization to change functional code.
 
@@ -158,3 +158,20 @@ YSEO 5.87.8 was approved on 2026-12-13 after successive reviews. This is a reusa
 
 The December 9 YSEO upload rejection was a stale Tested up to declaration after the WordPress stable release changed; not a code regression. Check official releases again on the day of submission (https://wordpress.org/download/releases/). Never claim compatibility without testing. For confirmed findings use the existing finding template; only minimal authorized patches. No GitHub Actions or broad automated fixes. Public guidance summarizes engineering lessons without reproducing private correspondence.
 
+## Directory publication and verification — v1.5.0
+
+Apply these manual checks at the relevant stage. Keep the existing scope and approval rules. No workflow runs, product changes or deployment are authorized by this guidance.
+
+### Before submission
+- Check Contributors against intended WordPress.org user IDs, independently of GitHub handles, branding and SVN permissions. Verify the proposed slug, text domain, plugin folder, tested WordPress/PHP versions and release metadata against the actual installer. Recheck the stable WordPress release on submission day.
+- Prepare approved English directory artwork separately from runtime assets. Inspect both banner sizes (772×250, 1544×500), icons (128×128, 256×256) and any gallery at actual size, narrow width and thumbnail scale. Check edges, clipped rows, outdated version labels, contrast, demo data and privacy. Match screenshot-N images to the numbered Screenshots section in readme.txt. Artwork is optional directory presentation.
+- Preserve the exact submitted archive and SHA-256. Record the reviewed version, assigned slug and any required follow-up. Never share credentials or private correspondence.
+
+### After approval
+- Approval, a signed-in preview, an SVN commit, public listing and availability to sites are distinct milestones. Read the actual status notice. Public SVN listing alone does not establish write access.
+- Review the target and current contents before committing. For first publication, reconcile any existing files before proceeding. Put approved plugin files directly in trunk, copy the release to tags/<version>, match Stable tag and main header, and keep directory artwork in top-level assets. Do not upload the installer ZIP or internal tooling. Preserve runtime assets.
+- With release authorization, record the SVN revision, verify exported files against the approved payload and check the release dashboard or email for required confirmation. If interrupted, inspect remote state before retrying. Do not repeat a successful commit to address propagation delay.
+- Verify anonymously: page, version, download, artwork and gallery order. Compare extracted distribution files with the approved payload, accounting for documented packaging differences. Test installation and activation from the directory on a clean site. Track pending distribution, indexing and translation import separately. Check the submission page before submitting the next plugin.
+- Artwork-only corrections can be committed separately to top-level assets without retagging or bumping plugin code. Allow for CDN caching. Recheck captions if screenshot order changes.
+
+References: [Readme](https://developer.wordpress.org/plugins/wordpress-org/how-your-readme-txt-works/) · [Artwork](https://developer.wordpress.org/plugins/wordpress-org/plugin-assets/) · [SVN](https://developer.wordpress.org/plugins/wordpress-org/how-to-use-subversion/) · [Confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/).
