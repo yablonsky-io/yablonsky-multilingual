@@ -1,6 +1,6 @@
 # Yablonsky.io — WordPress.org pre-publication guidance
 
-**Version:** 1.5.0 · **Date:** 2026-12-31 · **Scope:** Yablonsky.io WordPress plugin repositories
+**Version:** 1.6.0 · **Date:** 2026-12-31 · **Scope:** Yablonsky.io WordPress plugin repositories
 
 > **Advisory engineering reference, not an instruction to refactor a product.** This file documents the common concerns seen in the YSEO WordPress.org review on 2026-11-08 and in official WordPress Plugin Directory guidance. Read it while building a feature, at the start of a publication-preparation task, and before a release candidate. Do **not** interpret reading the guidance as authorization to change functional code.
 
@@ -175,3 +175,10 @@ Apply these manual checks at the relevant stage. Keep the existing scope and app
 - Artwork-only corrections can be committed separately to top-level assets without retagging or bumping plugin code. Allow for CDN caching. Recheck captions if screenshot order changes.
 
 References: [Readme](https://developer.wordpress.org/plugins/wordpress-org/how-your-readme-txt-works/) · [Artwork](https://developer.wordpress.org/plugins/wordpress-org/plugin-assets/) · [SVN](https://developer.wordpress.org/plugins/wordpress-org/how-to-use-subversion/) · [Confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/).
+
+## Submission ZIP size and translation verification (1.6.0)
+
+- For each initial or revised web submission, check the live [submission form](https://wordpress.org/plugins/add/) again. On 2026-12-31 the ZIP field advertised data-maxbytes=10485760 (10 MiB). Record the exact compressed installer size in bytes, current limit, remaining bytes and SHA-256 after final packaging. Stop that upload if over the applicable limit. This observation does not establish a limit for SVN, extracted files, GitHub or site uploads.
+- Exclude separate directory graphics, local tooling and internal evidence. Preserve runtime assets, required libraries, licenses, source availability and shipped translations. If oversized, report largest entries and propose safe packaging changes before removing anything required. Re-test any changed archive.
+- In addition to section F, track separately: English source plus shipped locale pairs, actual runtime language switching, WordPress.org Stable strings and published packs, and Stable Readme (directory copy). A directory translation prompt alone cannot establish missing runtime support. Count actual locales, do not double-count PO/MO or assume full coverage from filenames.
+- Check source-equivalent strings in context, placeholders, plurals, JS and PHP. Test user and site locales independently with and without official packs on a disposable install. Compare updates to reviewed local catalogs. Preserve shipped support and report conflicts. After publication record locale-specific Current/Waiting counts and readme coverage separately, or mark unavailable. See the [Polyglots author guide](https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/).
