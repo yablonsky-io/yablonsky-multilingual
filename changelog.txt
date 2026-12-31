@@ -2,6 +2,11 @@
 
 Previous release notes retained from the full development history.
 
+= 2.54.0 =
+* Check edit_post rights for selected alternate media attachments before changing localized media mappings.
+* Restrict media AI job status and controls to campaign owners or administrators; retain ownerless legacy job control for administrators.
+* Document shipped multilingual interface catalogs separately from content translation.
+
 = 2.53.9 =
 * Correct the visual size and alignment of the existing Legacy Translation family lookup without changing migration logic, localized content or stored data.
 
