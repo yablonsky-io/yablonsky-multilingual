@@ -4,7 +4,7 @@ Tags: multilingual, hreflang, seo, woocommerce, localization
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.53.9
+Stable tag: 2.54.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,14 @@ Design goals:
 * Local-first core: routing, editing and multilingual data run inside WordPress; optional remote AI activates through an administrator-owned Yablonsky AI connection.
 * Multilingual core functionality is intended to remain fully free.
 * Automatic multicurrency rates are optional, background-only and cached locally; manual merchant-owned rates remain available.
+
+Multilingual interface
+
+YMulti includes an English source interface and 36 bundled WordPress locale catalogs:
+
+English · 简体中文 · 繁體中文 · Español · हिन्दी · العربية · Português (Portugal) · Русский · Bahasa Indonesia · Deutsch · 日本語 · Français · Türkçe · 한국어 · Tiếng Việt · Italiano · ไทย · Polski · Українська · Nederlands · Română · Ελληνικά · Čeština · Svenska · Magyar · עברית · Български · Dansk · Suomi · Slovenčina · Hrvatski · Lietuvių · Slovenščina · Latviešu · Eesti · Gaeilge · Malti
+
+Interface localization follows the WordPress administrator language. Content translation is separate: pages, products and other site content are translated using WordPress editing, local translation workflows or optional administrator-initiated AI.
 
 == Installation ==
 
@@ -85,49 +93,12 @@ Service privacy: https://ai.yablonsky.io/policies/privacy
 
 == Privacy ==
 
-YMulti keeps core multilingual operation and product telemetry local to WordPress. Optional Yablonsky AI features send the content required for the administrator-requested AI action to `https://ai.yablonsky.io/api`. Structured page localization sends approved human-language segments plus source/target language, semantic role and limited context in bounded staged requests while the complete editable HTML/JavaScript/CSS source stays under local YMulti control. Plain strings and taxonomy suggestions send their selected source text and translation context. Vision media review uploads the individual local image an authorized editor chooses to analyze and stores a local advisory result containing visible-text findings, suggested alt/caption, model/cost metadata and review time. Human save actions keep media files and attachment fields under administrator control. Authentication uses the administrator-provided User API key and selected workspace ID. Sodium or OpenSSL protects the stored key when available, and the UI displays only a masked representation after saving. YMulti persists a limited account/workspace capability projection while upstream provider credentials remain with the AI service. Signed Layout QA runs in the site's own frontend preview and stores a local summary (PASS/REVIEW, issue counts, viewport and content fingerprint); detailed DOM evidence stays local. Image-generation routing remains a separate administrator-requested workflow.
+YMulti keeps multilingual operation local to WordPress. Optional Yablonsky AI transfers only the content required for an administrator-requested action to `https://ai.yablonsky.io/api`. Structured page localization sends approved human-language segments plus source/target language, semantic role and limited context in bounded staged requests while the complete editable HTML/JavaScript/CSS source stays under local YMulti control. Plain strings and taxonomy suggestions send their selected source text and translation context. Vision media review uploads the individual local image an authorized editor chooses to analyze and stores a local advisory result containing visible-text findings, suggested alt/caption, model/cost metadata and review time. Human save actions keep media files and attachment fields under administrator control. Authentication uses the administrator-provided User API key and selected workspace ID. Sodium or OpenSSL protects the stored key when available, and the UI displays only a masked representation after saving. YMulti persists a limited account/workspace capability projection while upstream provider credentials remain with the AI service. Signed Layout QA runs in the site's own frontend preview and stores a local summary (PASS/REVIEW, issue counts, viewport and content fingerprint); detailed DOM evidence stays local. Image-generation routing remains a separate administrator-requested workflow.
 
 == Changelog ==
 
-= 2.53.9 =
-* Align the Legacy Translation family lookup field with the shared admin control sizing, spacing and responsive layout; migration logic remains unchanged.
-
-= 2.53.8 =
-* Restore all 36 bundled WordPress administration locale catalogs; preserve translation wording and the existing localization engine.
-* Remove the unused internal Fitoterra migration source; keep WPML and Polylang migration support.
-* Make the two Migration source cards compact, equal-width and clearly separated from the Legacy section.
-* Clarify the optional external currency-rate provider in the readme.
-
-= 2.53.7 =
-* Audit all 36 language packs and localize Autopilot terminology consistently in navigation, messages, buttons and workflows.
-
-= 2.53.6 =
-* Localize Autopilot UI in Russian, Simplified Chinese and Traditional Chinese.
-
-= 2.53.5 =
-* Update WordPress 7.1 compatibility metadata.
-
-= 2.53.4 =
-* Localize the Installed Plugins description using the existing, reviewed 36-language UI message catalog; keep WordPress-core metadata translation native.
-
-= 2.53.3 =
-* Fix malformed MO index-table headers in all 36 bundled language packs so the WordPress POMO MO reader can import them. Add fail-closed native-format and UI translation regression gates.
-
-= 2.53.2 =
-* Keep YMulti administrator UI translations aligned with the WordPress user locale even when a multilingual integration has temporarily switched the content locale. Preserve native WordPress translation precedence and independent public-locale routing.
-
-= 2.53.1 =
-* Restore admin-language translations with a domain-scoped native-MO fallback, and address Plugin Check findings.
-
-= 2.53.0 =
-* Adds bundled gettext UI catalogs for 36 non-English WordPress locales, including independently named Simplified and Traditional Chinese packs.
-* Orders YMulti-owned language selectors by documented global-language popularity without changing WordPress-owned selectors, routing identity, or saved language membership.
-* Recognizes the official WordPress Maltese locale `mlt` and keeps legacy `mt_MT` input compatibility.
-* Preserves the existing UI, content model, schema v8, REST v1 and multilingual relationships.
-
-
-= 2.52.5 =
-* Restricts REST translation graph metadata to related WordPress objects the current actor can read or edit, preserving assigned translation and review workflows.
-* Keeps the /ymulti/v1 response shape, SEO graph provider, WPML bridge, Visual Review and database schema v8 unchanged.
+= 2.54.0 =
+* Restrict alternate media selection and media AI campaign progress to authorized users; preserve existing workflows.
+* Clarify supported interface languages; preserve bundled translations and established local/AI functionality.
 
 Older release notes are preserved in changelog.txt.
