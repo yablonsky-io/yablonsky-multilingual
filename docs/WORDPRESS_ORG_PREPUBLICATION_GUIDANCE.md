@@ -1,6 +1,6 @@
 # Yablonsky.io — WordPress.org pre-publication guidance
 
-**Version:** 1.6.0 · **Date:** 2026-12-31 · **Scope:** Yablonsky.io WordPress plugin repositories
+**Version:** 1.7.0 · **Date:** 2026-12-31 · **Scope:** Yablonsky.io WordPress plugin repositories
 
 > **Advisory engineering reference, not an instruction to refactor a product.** This file documents the common concerns seen in the YSEO WordPress.org review on 2026-11-08 and in official WordPress Plugin Directory guidance. Read it while building a feature, at the start of a publication-preparation task, and before a release candidate. Do **not** interpret reading the guidance as authorization to change functional code.
 
@@ -182,3 +182,14 @@ References: [Readme](https://developer.wordpress.org/plugins/wordpress-org/how-y
 - Exclude separate directory graphics, local tooling and internal evidence. Preserve runtime assets, required libraries, licenses, source availability and shipped translations. If oversized, report largest entries and propose safe packaging changes before removing anything required. Re-test any changed archive.
 - In addition to section F, track separately: English source plus shipped locale pairs, actual runtime language switching, WordPress.org Stable strings and published packs, and Stable Readme (directory copy). A directory translation prompt alone cannot establish missing runtime support. Count actual locales, do not double-count PO/MO or assume full coverage from filenames.
 - Check source-equivalent strings in context, placeholders, plurals, JS and PHP. Test user and site locales independently with and without official packs on a disposable install. Compare updates to reviewed local catalogs. Preserve shipped support and report conflicts. After publication record locale-specific Current/Waiting counts and readme coverage separately, or mark unavailable. See the [Polyglots author guide](https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/).
+
+## 1.7.0 — Product descriptions and release integrity
+
+These are Yablonsky editorial conventions. Apply them during an authorized documentation pass. They do not authorize a release or changes to accepted behavior.
+
+- Preserve existing benefits, free feature boundaries, supported integrations, limitations, attribution, community translation options and service disclosures. For an addition, start with the actual current copy and show the exact diff. Flag any removal or semantic change for explicit approval. Avoid unsupported comparisons or implying optional paid services are free.
+- In GitHub README.md and the Description of WordPress readme.txt, use **Multilingual interface** without a numerical headline. Name each verified interface language in its own language. Start with English, then Simplified and Traditional Chinese where shipped. Use one flowing paragraph with a middle dot between every pair. Avoid manual line breaks or an RTL-first paragraph. Review desktop and narrow layouts, including RTL names. Keep About concise without a numerical sales claim.
+- Derive the list per product from actual runtime support. Reconcile source English, usable catalogs, locale variants and fallback behavior. Distinguish interface languages, site content languages, AI capabilities and community language packs. Preserve invitations to improve translations and link the assigned WordPress.org project when available. Do not promise complete coverage solely from file counts.
+- Do not bump a product version solely for listing copy or artwork. Compare the intended diff with the published baseline. Keep GitHub and distribution documentation consistent; refresh applicable checksums and record any distribution digest change. Preserve existing release artifacts. An SVN documentation change may regenerate the downloadable ZIP.
+- Batch editorial changes. Check the effective stable readme and release policy before an authorized publication. A trunk-only edit may not reach the page. Never assume a released tag is mutable based on another plugin. Respect tag locks and [Release Confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/); defer protected changes to the next planned release. No forced retagging or repeated submissions.
+- Verify the resulting public text against the previous page, including commerce, FAQ, service links, translation link and screenshot captions. Track SVN acceptance, search indexing, rollout and installation separately. Recheck the next submission form rather than assuming availability from an approval notice.
