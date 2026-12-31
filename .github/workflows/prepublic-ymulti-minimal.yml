@@ -1,20 +1,7 @@
 name: YMulti narrow WordPress.org candidate checks
 
+# Manual-only historical workflow retained for provenance; no automated PR runs.
 on:
-  pull_request:
-    paths:
-      - 'includes/class-ypm-migration-tools.php'
-      - 'assets/admin-shell.css'
-      - 'assets/release-2.53.7/admin-shell.css'
-      - 'assets/release-2.53.9/**'
-      - 'assets/release-2.53.8/admin-shell.css'
-      - 'yablonsky-multilingual.php'
-      - 'readme.txt'
-      - 'changelog.txt'
-      - 'languages/**'
-      - '.github/tests/ymulti-all-locale-runtime.php'
-      - '.github/tests/ymulti-admin-user-locale.php'
-      - '.github/workflows/prepublic-ymulti-minimal.yml'
   workflow_dispatch:
 
 permissions:
