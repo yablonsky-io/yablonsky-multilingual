@@ -23,6 +23,14 @@ Design goals:
 * Multilingual core functionality is intended to remain fully free.
 * Automatic multicurrency rates are optional, background-only and cached locally; manual merchant-owned rates remain available.
 
+Multilingual interface
+
+YMulti ships administrator interface catalogs for English and 36 additional WordPress locales:
+
+English · 简体中文 · 繁體中文 · Español · हिन्दी · العربية · Português (Portugal) · Русский · Bahasa Indonesia · Deutsch · 日本語 · Français · Türkçe · 한국어 · Tiếng Việt · Italiano · ไทย · Polski · Українська · Nederlands · Română · Ελληνικά · Čeština · Svenska · Magyar · עברית · Български · Dansk · Suomi · Slovenčina · Hrvatski · Lietuvių · Slovenščina · Latviešu · Eesti · Gaeilge · Malti
+
+Interface localization follows the WordPress administrator language. It does not automatically translate posts, products, or other website content; content translations are managed separately through local WordPress editing, translation workflows, or optional administrator-initiated AI assistance.
+
 == Installation ==
 
 1. Install the current `yablonsky-multilingual-<version>.zip` from Plugins → Add Plugin → Upload Plugin, or upload the `yablonsky-multilingual` directory to `/wp-content/plugins/`.
