@@ -100,42 +100,4 @@ YMulti keeps core multilingual operation and product telemetry local to WordPres
 = 2.53.9 =
 * Align the Legacy Translation family lookup field with the shared admin control sizing, spacing and responsive layout; migration logic remains unchanged.
 
-= 2.53.8 =
-* Restore all 36 bundled WordPress administration locale catalogs; preserve translation wording and the existing localization engine.
-* Remove the unused internal Fitoterra migration source; keep WPML and Polylang migration support.
-* Make the two Migration source cards compact, equal-width and clearly separated from the Legacy section.
-* Clarify the optional external currency-rate provider in the readme.
-
-= 2.53.7 =
-* Audit all 36 language packs and localize Autopilot terminology consistently in navigation, messages, buttons and workflows.
-
-= 2.53.6 =
-* Localize Autopilot UI in Russian, Simplified Chinese and Traditional Chinese.
-
-= 2.53.5 =
-* Update WordPress 7.1 compatibility metadata.
-
-= 2.53.4 =
-* Localize the Installed Plugins description using the existing, reviewed 36-language UI message catalog; keep WordPress-core metadata translation native.
-
-= 2.53.3 =
-* Fix malformed MO index-table headers in all 36 bundled language packs so the WordPress POMO MO reader can import them. Add fail-closed native-format and UI translation regression gates.
-
-= 2.53.2 =
-* Keep YMulti administrator UI translations aligned with the WordPress user locale even when a multilingual integration has temporarily switched the content locale. Preserve native WordPress translation precedence and independent public-locale routing.
-
-= 2.53.1 =
-* Restore admin-language translations with a domain-scoped native-MO fallback, and address Plugin Check findings.
-
-= 2.53.0 =
-* Adds bundled gettext UI catalogs for 36 non-English WordPress locales, including independently named Simplified and Traditional Chinese packs.
-* Orders YMulti-owned language selectors by documented global-language popularity without changing WordPress-owned selectors, routing identity, or saved language membership.
-* Recognizes the official WordPress Maltese locale `mlt` and keeps legacy `mt_MT` input compatibility.
-* Preserves the existing UI, content model, schema v8, REST v1 and multilingual relationships.
-
-
-= 2.52.5 =
-* Restricts REST translation graph metadata to related WordPress objects the current actor can read or edit, preserving assigned translation and review workflows.
-* Keeps the /ymulti/v1 response shape, SEO graph provider, WPML bridge, Visual Review and database schema v8 unchanged.
-
 Older release notes are preserved in changelog.txt.
