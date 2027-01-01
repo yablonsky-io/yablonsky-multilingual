@@ -4,6 +4,14 @@
 
 [**Yablonsky Multilingual**](https://yablonsky.io/multilingual/) is a multilingual WordPress plugin for creating language-connected content, managing translations, and building international websites with native WordPress editing. It combines language routing, multilingual WooCommerce support, human-reviewed translation workflows, and optional AI assistance.
 
+## Multilingual interface
+
+YMulti ships administrator interface catalogs for English and 36 additional WordPress locales:
+
+English · 简体中文 · 繁體中文 · Español · हिन्दी · العربية · Português (Portugal) · Русский · Bahasa Indonesia · Deutsch · 日本語 · Français · Türkçe · 한국어 · Tiếng Việt · Italiano · ไทย · Polski · Українська · Nederlands · Română · Ελληνικά · Čeština · Svenska · Magyar · עברית · Български · Dansk · Suomi · Slovenčina · Hrvatski · Lietuvių · Slovenščina · Latviešu · Eesti · Gaeilge · Malti
+
+Interface localization follows the WordPress administrator language. It does not automatically translate posts, products, or other website content; content translations are managed separately through local WordPress editing, translation workflows, or optional administrator-initiated AI assistance.
+
 ## Multilingual WordPress Translation and Language Management
 
 Manage multiple languages without moving your content out of WordPress:
